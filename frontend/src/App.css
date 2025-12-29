@@ -1,0 +1,56 @@
+/* src/app.css */
+
+/*
+  TAILWIND CUSTOM THEME EXTENSION
+  This uses the @layer utilities directive to inject custom classes
+  that integrate with the rest of the Tailwind styling,
+  setting the professional Teal/Navy theme.
+*/
+@layer utilities {
+  /* Scrollbar Styling for a cleaner look in POS areas (like the cart or item grid) */
+  .scrollbar-thin {
+    scrollbar-width: thin;
+    scrollbar-color: #64748b #f1f5f9; /* thumb and track color (slate-500 and slate-100) */
+  }
+
+  /* Webkit browsers (Chrome, Safari, Edge) */
+  .scrollbar-thin::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+  }
+
+  .scrollbar-thin::-webkit-scrollbar-track {
+    background: #f1f5f9; /* slate-100 */
+    border-radius: 10px;
+  }
+
+  .scrollbar-thin::-webkit-scrollbar-thumb {
+    background-color: #64748b; /* slate-500 */
+    border-radius: 10px;
+    border: 2px solid #f1f5f9;
+  }
+
+  /* The New Professional Palette:
+     We use Tailwind's defaults, but enforce our visual choices here for clarity. 
+     You can update your Tailwind config file to fully integrate these colors, 
+     but for pure CSS/HTML class usage, we stick to the existing defaults 
+     (indigo-600, cyan-500, etc.) and ensure they are used consistently.
+  */
+
+  .btn-primary {
+    @apply bg-indigo-600 text-white font-bold rounded-lg px-4 py-2 hover:bg-indigo-700 transition duration-200 shadow-md;
+  }
+
+  .btn-secondary {
+    @apply bg-gray-200 text-indigo-700 font-semibold rounded-lg px-4 py-2 hover:bg-gray-300 transition duration-200;
+  }
+
+  .btn-danger {
+    @apply bg-red-600 text-white font-bold rounded-lg px-4 py-2 hover:bg-red-700 transition duration-200 shadow-md;
+  }
+
+  /* Specific POS Action Button (for Add to Cart, Pay, etc.) */
+  .btn-pos-action {
+    @apply bg-cyan-500 text-indigo-900 font-extrabold text-lg rounded-xl py-3 hover:bg-cyan-400 transition duration-300 transform hover:scale-[1.01] shadow-xl;
+  }
+}
